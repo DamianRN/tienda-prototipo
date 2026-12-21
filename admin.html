@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel de admin · [poner nombre]</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#fffaf3;color:#1d1b2e;font:16px/1.5 Nunito,system-ui,sans-serif}
+h1,h2{font-family:Fredoka,sans-serif;font-weight:600;margin:0}
+header{background:#1d1b2e;color:#fff}
+.in{max-width:1100px;margin:0 auto;padding:16px 20px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+main .in{display:grid;gap:24px}
+.panel{background:#fff;border-radius:20px;padding:20px;box-shadow:0 1px 0 #eadfce}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Nunito,sans-serif;min-height:44px;border:1px solid #e0d3c0;border-radius:10px;padding:8px 12px;background:#fffaf3;color:#1d1b2e;width:100%}
+textarea{min-height:70px;resize:vertical}
+.btn{font:700 15px Nunito,sans-serif;min-height:44px;border:0;border-radius:999px;padding:0 18px;cursor:pointer;background:#1d1b2e;color:#fff}
+.btn.sec{background:#f1e9dc;color:#1d1b2e}.btn.del{background:#fbe3ea;color:#8a1f45}
+.btn:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:3px solid #1f5fbf;outline-offset:2px}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.f .full{grid-column:1/-1}
+.chk{display:flex;align-items:center;gap:10px}.chk input{width:22px;min-height:22px}
+.foto{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.foto .prev{width:96px;height:72px;border-radius:12px;background:#f1e9dc center/cover no-repeat;flex:none}
+.msg{min-height:24px;font-weight:700}.msg.err{color:#a3123e}.msg.ok{color:#1f6b45}
+.lista{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:1px solid #f1e9dc;padding-bottom:10px}
+.item .th{width:64px;height:48px;border-radius:10px;background:#f1e9dc center/cover no-repeat;display:flex;align-items:center;justify-content:center;font:600 22px Fredoka}
+.item small{color:#5f5a6e;display:block}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px}
+.acc{background:#ffe1ea;color:#8a1f45}.jug{background:#e6f0ff;color:#1a4f9e}.off{background:#eee;color:#555}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:640px){.f{grid-template-columns:minmax(0,1fr)}.item{grid-template-columns:56px minmax(0,1fr)}.acts{grid-column:1/-1;justify-content:flex-start}}
+</style>
+</head>
+<body>
+<header><div class="in top"><h1 style="font-size:24px">Panel de admin</h1><div style="display:flex;gap:8px"><a class="btn sec" href="./" style="display:inline-flex;align-items:center;text-decoration:none">Ver tienda</a><button class="btn sec" id="salir" type="button" hidden>Cerrar sesión</button></div></div></header>
+<main>
+<div class="in">
+
+<section class="panel" id="vLogin" hidden>
+<h2 style="font-size:22px;margin-bottom:12px">Inicia sesión</h2>
+<form id="fLogin" style="display:grid;gap:12px;max-width:360px">
+<label>Contraseña de admin<input id="pass" type="password" autocomplete="current-password" required></label>
+<button class="btn" type="submit">Entrar</button>
+<p class="msg" id="mLogin" role="status"></p>
+</form>
+</section>
+
+<p class="panel msg err" id="sinApi" hidden>Falta poner la dirección de la API en config.js.</p>
+
+<section class="panel" id="vForm" hidden>
+<h2 style="font-size:22px;margin-bottom:14px" id="tForm">Nuevo producto</h2>
+<form id="fProd" class="f">
+<label class="full">Nombre<input id="nombre" maxlength="80" required></label>
+<label class="full">Descripción corta<textarea id="descripcion" maxlength="200" placeholder="Ej. Varios colores, terciopelo…"></textarea></label>
+<label>Precio (MXN)<input id="precio" type="number" min="0" step="0.01" inputmode="decimal" required></label>
+<label>Piezas en existencia<input id="stock" type="number" min="0" step="1" inputmode="numeric" value="0"></label>
+<label>Sección<select id="categoria"><option value="accesorios">Accesorios</option><option value="juguetes">Juguetes didácticos</option></select></label>
+<label>Tipo<select id="subcategoria"></select></label>
+<label id="lEdad">Edad recomendada<input id="edad" maxlength="30" placeholder="Ej. 3+ años"></label>
+<label class="chk"><input id="activo" type="checkbox" checked> Mostrar en la tienda</label>
+<div class="full foto"><div class="prev" id="prev" role="img" aria-label="Vista previa de la foto"></div>
+<label style="flex:1 1 220px">Foto (JPG, PNG o WebP)<input id="foto" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<button class="btn sec" type="button" id="quitarFoto">Quitar foto</button></div>
+<div class="full" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit" id="guardar">Guardar producto</button><button class="btn sec" type="button" id="cancelar" hidden>Cancelar edición</button></div>
+<p class="msg full" id="mForm" role="status"></p>
+</form>
+</section>
+
+<section class="panel" id="vLista" hidden>
+<div class="top" style="margin-bottom:12px"><h2 style="font-size:22px" id="tLista">Productos</h2><button class="btn sec" type="button" id="ejemplos" hidden>Cargar los 12 productos de ejemplo</button></div>
+<div class="lista" id="lista"></div>
+</section>
+
+</div>
+</main>
+<script>
+{
+const API=(window.API_URL||'').replace(/\/$/,'');
+const $=i=>document.getElementById(i);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const imgOk=u=>/^data:image\/(jpeg|png|webp);base64,/.test(u)||/^https:\/\//.test(u);
+const precio=n=>'$'+Number(n||0).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
+const SUBS={accesorios:[['monos','Moños'],['diademas','Diademas'],['pasadores','Pasadores'],['lentes','Lentes'],['joyeria','Joyería'],['otros','Otros']],
+ juguetes:[['bloques','Bloques'],['rompecabezas','Rompecabezas'],['letras-numeros','Letras y números'],['motricidad','Motricidad'],['otros','Otros']]};
+let token='';try{token=sessionStorage.getItem('adm')||''}catch(e){}
+let productos=[],editId=null,imagen='';
+
+async function api(path,opt={}){
+ const r=await fetch(API+path,{...opt,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})}});
+ const d=await r.json().catch(()=>({}));
+ if(r.status===401&&path!=='/api/admin/login'){salir();throw new Error(d.error||'Inicia sesión de nuevo.')}
+ if(!r.ok)throw new Error(d.error||'No se pudo completar.');
+ return d;
+}
+function vista(){const dentro=!!token;$('vLogin').hidden=dentro;$('vForm').hidden=!dentro;$('vLista').hidden=!dentro;$('salir').hidden=!dentro;if(dentro)cargar()}
+function salir(){token='';try{sessionStorage.removeItem('adm')}catch(e){}vista()}
+$('salir').onclick=salir;
+
+$('fLogin').onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;$('mLogin').className='msg';$('mLogin').textContent='Entrando… (si el servidor estaba dormido puede tardar un minuto)';
+ try{const d=await api('/api/admin/login',{method:'POST',body:JSON.stringify({password:$('pass').value})});token=d.token;try{sessionStorage.setItem('adm',token)}catch(e){}$('pass').value='';$('mLogin').textContent='';vista()}
+ catch(err){$('mLogin').className='msg err';$('mLogin').textContent=err.message==='Failed to fetch'?'No se pudo conectar con la API.':err.message}finally{b.disabled=false}};
+
+function subs(sel){const c=$('categoria').value;$('subcategoria').innerHTML=SUBS[c].map(([v,t])=>`<option value="${v}">${t}</option>`).join('');if(sel)$('subcategoria').value=sel;$('lEdad').hidden=c!=='juguetes'}
+$('categoria').onchange=()=>subs();
+
+function prev(){$('prev').style.backgroundImage=imagen&&imgOk(imagen)?`url("${imagen}")`:'none'}
+$('quitarFoto').onclick=()=>{imagen='';$('foto').value='';prev()};
+$('foto').onchange=async()=>{const f=$('foto').files[0];if(!f)return;
+ try{const bmp=await createImageBitmap(f);const k=Math.min(1,800/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  let q=.82;imagen=c.toDataURL('image/jpeg',q);while(imagen.length>550000&&q>.4){q-=.1;imagen=c.toDataURL('image/jpeg',q)}prev()}
+ catch(e){$('mForm').className='msg full err';$('mForm').textContent='No pude leer esa foto. Prueba con otra.'}};
+
+function limpiarForm(){editId=null;imagen='';$('fProd').reset();$('activo').checked=true;$('stock').value=0;subs();prev();$('tForm').textContent='Nuevo producto';$('cancelar').hidden=true}
+$('cancelar').onclick=()=>{limpiarForm();$('mForm').textContent=''};
+
+$('fProd').onsubmit=async e=>{e.preventDefault();const b=$('guardar');b.disabled=true;$('mForm').className='msg full';$('mForm').textContent='Guardando…';
+ const body={nombre:$('nombre').value.trim(),descripcion:$('descripcion').value.trim(),precio:Number($('precio').value),stock:Math.max(0,parseInt($('stock').value||'0',10)),categoria:$('categoria').value,subcategoria:$('subcategoria').value,edad:$('categoria').value==='juguetes'?$('edad').value.trim():'',activo:$('activo').checked,imagen};
+ try{await api(editId?'/api/admin/productos/'+editId:'/api/admin/productos',{method:editId?'PUT':'POST',body:JSON.stringify(body)});
+  $('mForm').className='msg full ok';$('mForm').textContent=editId?'Cambios guardados.':'Producto agregado.';limpiarForm();cargar()}
+ catch(err){$('mForm').className='msg full err';$('mForm').textContent=err.message}finally{b.disabled=false}};
+
+function editar(id){const p=productos.find(x=>x.id===id);if(!p)return;editId=id;
+ $('nombre').value=p.nombre;$('descripcion').value=p.descripcion||'';$('precio').value=p.precio;$('stock').value=p.stock||0;$('categoria').value=p.categoria;subs(p.subcategoria);$('edad').value=p.edad||'';$('activo').checked=!!p.activo;imagen=p.imagen||'';$('foto').value='';prev();
+ $('tForm').textContent='Editar: '+p.nombre;$('cancelar').hidden=false;$('mForm').textContent='';$('vForm').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});$('nombre').focus()}
+
+async function borrar(id,b){const p=productos.find(x=>x.id===id);if(!p)return;
+ if(!b.dataset.sure){b.dataset.sure=1;b.textContent='¿Seguro? Borrar';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Borrar'}},4000);return}
+ b.disabled=true;try{await api('/api/admin/productos/'+id,{method:'DELETE'});if(editId===id)limpiarForm();cargar()}catch(err){alertar(err.message);b.disabled=false}}
+function alertar(t){$('mForm').className='msg full err';$('mForm').textContent=t}
+
+$('lista').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.edit)editar(b.dataset.edit);if(b.dataset.del)borrar(b.dataset.del,b)};
+$('ejemplos').onclick=async()=>{$('ejemplos').disabled=true;try{await api('/api/admin/ejemplos',{method:'POST'});cargar()}catch(err){alertar(err.message)}finally{$('ejemplos').disabled=false}};
+
+async function cargar(){
+ $('lista').innerHTML='<p style="margin:0;color:#5f5a6e">Cargando…</p>';
+ try{productos=await api('/api/admin/productos')}catch(err){$('lista').innerHTML=`<p class="msg err">${esc(err.message==='Failed to fetch'?'No se pudo conectar con la API.':err.message)}</p>`;return}
+ $('tLista').textContent=`Productos (${productos.length})`;$('ejemplos').hidden=productos.length>0;
+ $('lista').innerHTML=productos.length?productos.map(p=>`<div class="item"><div class="th" style="${p.imagen&&imgOk(p.imagen)?`background-image:url(&quot;${esc(p.imagen)}&quot;)`:''}">${p.imagen?'':esc((p.nombre||'?')[0])}</div>
+<div><strong>${esc(p.nombre)}</strong><span class="tag ${p.categoria==='juguetes'?'jug':'acc'}">${p.categoria==='juguetes'?'Juguetes':'Accesorios'}</span>${p.activo?'':'<span class="tag off">Oculto</span>'}<small>${precio(p.precio)} · ${Number(p.stock)||0} en existencia</small></div>
+<div class="acts"><button class="btn sec" type="button" data-edit="${esc(p.id)}">Editar</button><button class="btn del" type="button" data-del="${esc(p.id)}">Borrar</button></div></div>`).join('')
+ :'<p style="margin:0;color:#5f5a6e">Aún no hay productos. Agrega el primero arriba, o carga los 12 de ejemplo y luego les pones precio y foto.</p>'}
+
+if(!API){$('sinApi').hidden=false}else{subs();vista()}
+}
+</script>
+</body>
+</html>

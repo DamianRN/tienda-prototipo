@@ -16,7 +16,13 @@ a{color:#1d1b2e}a:hover{color:#d6336c}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
-<style>[hidden]{display:none!important}</style>
+<style>[hidden]{display:none!important}
+.estado{grid-column:1/-1;color:#5f5a6e;margin:0}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tile img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.ini{font:600 44px Fredoka,sans-serif}
+.ago{font-size:13px;font-weight:700;color:#8a1f45}</style>
+<script src="config.js"></script>
 </head>
 <body>
 <div style="font-family: Nunito, system-ui, sans-serif; color: #1d1b2e; background: #fffaf3; min-height: 100vh">
@@ -38,7 +44,7 @@ a{color:#1d1b2e}a:hover{color:#d6336c}
 </label>
 <button class="btn" type="button" id="bCart" style="background: #1d1b2e; color: #fff; display: flex; align-items: center; gap: 8px">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 7h14l-1.5 11h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
-Carrito (<span class="cnt">0</span>)
+<span>Carrito (<span class="cnt">0</span>)</span>
 </button>
 </div>
 </header>
@@ -73,13 +79,7 @@ Carrito (<span class="cnt">0</span>)
 <h2 style="margin: 0; font: 600 34px Fredoka, sans-serif; color: #b8285a">Accesorios</h2>
 <span style="color: #5f5a6e">Moños · Diademas · Pasadores · Lentes · Joyería</span>
 </div>
-<div class="grid">
-<div class="card"><div class="tile" style="background: #ffe1ea"><svg width="110" height="80" viewBox="0 0 110 80" fill="none" stroke="#b8285a" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M55 40C40 15 12 18 14 40s26 25 41 0zM55 40c15-25 43-22 41 0s-26 25-41 0z" fill="#ff9ab8"/><path d="M50 44l-10 30M60 44l10 30"/><circle cx="55" cy="40" r="7" fill="#d6336c"/></svg></div><strong>Moño de satén</strong><span style="color: #5f5a6e; font-size: 14px">Varios colores</span><div style="display: flex; align-items: center; justify-content: space-between; margin-top: auto"><span style="font-weight: 700">$—</span><button class="btn" type="button" data-add style="background: #d6336c; color: #fff">Agregar</button></div></div>
-<div class="card"><div class="tile" style="background: #fff0d6"><svg width="110" height="80" viewBox="0 0 110 80" fill="none" stroke="#9a5b00" stroke-width="3" aria-hidden="true"><path d="M14 70C14 30 32 12 55 12s41 18 41 58" stroke-width="12" stroke="#f4a72b"/><path d="M14 70C14 30 32 12 55 12s41 18 41 58"/></svg></div><strong>Diadema acolchada</strong><span style="color: #5f5a6e; font-size: 14px">Terciopelo</span><div style="display: flex; align-items: center; justify-content: space-between; margin-top: auto"><span style="font-weight: 700">$—</span><button class="btn" type="button" data-add style="background: #d6336c; color: #fff">Agregar</button></div></div>
-<div class="card"><div class="tile" style="background: #efe6ff"><svg width="110" height="80" viewBox="0 0 110 80" fill="none" stroke="#5b3fa8" stroke-width="3" aria-hidden="true"><path d="M12 30h70M12 50h70"/><circle cx="88" cy="30" r="7" fill="#fff"/><circle cx="88" cy="50" r="7" fill="#fff"/><circle cx="22" cy="30" r="5" fill="#cbb8ff"/><circle cx="22" cy="50" r="5" fill="#cbb8ff"/></svg></div><strong>Pasadores de perla</strong><span style="color: #5f5a6e; font-size: 14px">Set de piezas</span><div style="display: flex; align-items: center; justify-content: space-between; margin-top: auto"><span style="font-weight: 700">$—</span><button class="btn" type="button" data-add style="background: #d6336c; color: #fff">Agregar</button></div></div>
-<div class="card"><div class="tile" style="background: #dff3ff"><svg width="110" height="80" viewBox="0 0 110 80" fill="none" stroke="#1d1b2e" stroke-width="3" aria-hidden="true"><rect x="10" y="28" width="38" height="26" rx="10" fill="#1d1b2e"/><rect x="62" y="28" width="38" height="26" rx="10" fill="#1d1b2e"/><path d="M48 36c4-4 10-4 14 0M10 34L4 24M100 34l6-10"/></svg></div><strong>Lentes de sol</strong><span style="color: #5f5a6e; font-size: 14px">Con estuche</span><div style="display: flex; align-items: center; justify-content: space-between; margin-top: auto"><span style="font-weight: 700">$—</span><button class="btn" type="button" data-add style="background: #d6336c; color: #fff">Agregar</button></div></div>
-<div class="card"><div class="tile" style="background: #fff6cc"><svg width="110" height="80" viewBox="0 0 110 80" fill="none" stroke="#9a7400" stroke-width="3" aria-hidden="true"><path d="M35 10v16M75 10v16"/><circle cx="35" cy="42" r="14" fill="#ffc93c"/><circle cx="75" cy="42" r="14" fill="#ffc93c"/><circle cx="35" cy="42" r="5" fill="#fff"/><circle cx="75" cy="42" r="5" fill="#fff"/></svg></div><strong>Aretes de aro</strong><span style="color: #5f5a6e; font-size: 14px">Joyería de fantasía fina</span><div style="display: flex; align-items: center; justify-content: space-between; margin-top: auto"><span style="font-weight: 700">$—</span><button class="btn" type="button" data-add style="background: #d6336c; color: #fff">Agregar</button></div></div>
-<div class="card"><div class="tile" style="background: #ffe1ea"><svg width="110" height="80" viewBox="0 0 110 80" fill="none" stroke="#b8285a" stroke-width="3" aria-hidden="true"><ellipse cx="55" cy="44" rx="40" ry="20"/><circle cx="30" cy="54" r="5" fill="#ff9ab8"/><circle cx="55" cy="64" r="6" fill="#d6336c"/><circle cx="80" cy="54" r="5" fill="#ff9ab8"/></svg></div><strong>Pulsera con dijes</strong><span style="color: #5f5a6e; font-size: 14px">Ajustable</span><div style="display: flex; align-items: center; justify-content: space-between; margin-top: auto"><span style="font-weight: 700">$—</span><button class="btn" type="button" data-add style="background: #d6336c; color: #fff">Agregar</button></div></div>
+<div class="grid" id="gridAcc"><p class="estado">Cargando productos…</p>
 </div>
 </section>
 </div>
@@ -91,13 +91,7 @@ Carrito (<span class="cnt">0</span>)
 <h2 style="margin: 0; font: 600 34px Fredoka, sans-serif; color: #1f5fbf">Juguetes didácticos</h2>
 <span style="color: #4a5570">Para contar, armar y descubrir</span>
 </div>
-<div class="grid">
-<div class="card"><div class="tile" style="background: #fff6cc"><svg width="110" height="80" viewBox="0 0 110 80" stroke="#1d1b2e" stroke-width="2.5" aria-hidden="true"><rect x="14" y="40" width="28" height="28" rx="4" fill="#ff7aa2"/><rect x="44" y="40" width="28" height="28" rx="4" fill="#7ee0c3"/><rect x="74" y="40" width="28" height="28" rx="4" fill="#ffc93c"/><rect x="44" y="10" width="28" height="28" rx="4" fill="#8fb8ff"/></svg></div><strong>Bloques de madera</strong><span style="color: #5f5a6e; font-size: 14px">Edad: 2+ años</span><div style="display: flex; align-items: center; justify-content: space-between; margin-top: auto"><span style="font-weight: 700">$—</span><button class="btn" type="button" data-add style="background: #1f5fbf; color: #fff">Agregar</button></div></div>
-<div class="card"><div class="tile" style="background: #ffe1ea"><svg width="110" height="80" viewBox="0 0 110 80" fill="none" stroke="#1d1b2e" stroke-width="2.5" aria-hidden="true"><rect x="10" y="8" width="90" height="64" rx="6"/><path d="M10 26h90M10 42h90M10 58h90"/><circle cx="24" cy="26" r="5" fill="#ff7aa2"/><circle cx="36" cy="26" r="5" fill="#ff7aa2"/><circle cx="30" cy="42" r="5" fill="#ffc93c"/><circle cx="70" cy="42" r="5" fill="#ffc93c"/><circle cx="50" cy="58" r="5" fill="#7ee0c3"/></svg></div><strong>Ábaco de colores</strong><span style="color: #5f5a6e; font-size: 14px">Edad: 3+ años</span><div style="display: flex; align-items: center; justify-content: space-between; margin-top: auto"><span style="font-weight: 700">$—</span><button class="btn" type="button" data-add style="background: #1f5fbf; color: #fff">Agregar</button></div></div>
-<div class="card"><div class="tile" style="background: #dff7ef"><svg width="110" height="80" viewBox="0 0 110 80" stroke="#1d1b2e" stroke-width="2.5" aria-hidden="true"><rect x="8" y="8" width="94" height="64" rx="6" fill="#fff"/><circle cx="32" cy="40" r="14" fill="#ff7aa2"/><path d="M58 54l14-28 14 28z" fill="#ffc93c"/></svg></div><strong>Rompecabezas de formas</strong><span style="color: #5f5a6e; font-size: 14px">Edad: 2+ años</span><div style="display: flex; align-items: center; justify-content: space-between; margin-top: auto"><span style="font-weight: 700">$—</span><button class="btn" type="button" data-add style="background: #1f5fbf; color: #fff">Agregar</button></div></div>
-<div class="card"><div class="tile" style="background: #efe6ff"><svg width="110" height="80" viewBox="0 0 110 80" stroke="#1d1b2e" stroke-width="2.5" aria-hidden="true"><path d="M55 6v68"/><rect x="25" y="62" width="60" height="12" rx="6" fill="#ff7aa2"/><rect x="31" y="49" width="48" height="12" rx="6" fill="#ffc93c"/><rect x="37" y="36" width="36" height="12" rx="6" fill="#7ee0c3"/><rect x="43" y="23" width="24" height="12" rx="6" fill="#8fb8ff"/></svg></div><strong>Torre de aros apilables</strong><span style="color: #5f5a6e; font-size: 14px">Edad: 1+ año</span><div style="display: flex; align-items: center; justify-content: space-between; margin-top: auto"><span style="font-weight: 700">$—</span><button class="btn" type="button" data-add style="background: #1f5fbf; color: #fff">Agregar</button></div></div>
-<div class="card"><div class="tile" style="background: #dff3ff"><svg width="110" height="80" viewBox="0 0 110 80" stroke="#1d1b2e" stroke-width="2.5" aria-hidden="true"><rect x="8" y="8" width="94" height="64" rx="6" fill="#2f4858"/><text x="30" y="52" font-family="Fredoka" font-size="26" fill="#ffc93c" stroke="none">A</text><text x="52" y="52" font-family="Fredoka" font-size="26" fill="#ff7aa2" stroke="none">b</text><text x="72" y="52" font-family="Fredoka" font-size="26" fill="#7ee0c3" stroke="none">3</text></svg></div><strong>Pizarrón con letras magnéticas</strong><span style="color: #5f5a6e; font-size: 14px">Edad: 3+ años</span><div style="display: flex; align-items: center; justify-content: space-between; margin-top: auto"><span style="font-weight: 700">$—</span><button class="btn" type="button" data-add style="background: #1f5fbf; color: #fff">Agregar</button></div></div>
-<div class="card"><div class="tile" style="background: #fff0d6"><svg width="110" height="80" viewBox="0 0 110 80" stroke="#1d1b2e" stroke-width="2.5" fill="none" aria-hidden="true"><path d="M8 20c20 30 40-10 60 20s30 10 34 30"/><circle cx="26" cy="32" r="7" fill="#ff7aa2"/><circle cx="48" cy="30" r="7" fill="#ffc93c"/><circle cx="68" cy="40" r="7" fill="#7ee0c3"/><circle cx="88" cy="52" r="7" fill="#8fb8ff"/></svg></div><strong>Ensartado de cuentas</strong><span style="color: #5f5a6e; font-size: 14px">Edad: 4+ años</span><div style="display: flex; align-items: center; justify-content: space-between; margin-top: auto"><span style="font-weight: 700">$—</span><button class="btn" type="button" data-add style="background: #1f5fbf; color: #fff">Agregar</button></div></div>
+<div class="grid" id="gridJug"><p class="estado">Cargando productos…</p>
 </div>
 </div>
 </section>
@@ -130,8 +124,27 @@ Carrito (<span class="cnt">0</span>)
 </div>
 <script>
 {
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const precio=n=>'$'+Number(n||0).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
+const imgOk=u=>/^data:image\/(jpeg|png|webp);base64,/.test(u)||/^https:\/\//.test(u);
+const T={accesorios:{bg:'#ffe1ea',ink:'#b8285a',btn:'#d6336c'},juguetes:{bg:'#e6f0ff',ink:'#1f5fbf',btn:'#1f5fbf'}};
+function card(p){const t=T[p.categoria]||T.accesorios,ago=!(p.stock>0),sub=[p.descripcion,p.edad&&('Edad: '+p.edad)].filter(Boolean).join(' · ');
+return `<div class="card"><div class="tile" style="background:${t.bg}">${p.imagen&&imgOk(p.imagen)?`<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" loading="lazy">`:`<span class="ini" style="color:${t.ink}" aria-hidden="true">${esc((p.nombre||'?')[0])}</span>`}</div>
+<strong>${esc(p.nombre)}</strong>${sub?`<span style="color:#5f5a6e;font-size:14px">${esc(sub)}</span>`:''}${ago?'<span class="ago">Agotado</span>':''}
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto"><span style="font-weight:700">${precio(p.precio)}</span><button class="btn" type="button" data-add="${esc(p.id)}" ${ago?'disabled':''} style="background:${t.btn};color:#fff">Agregar</button></div></div>`}
+const gA=document.getElementById('gridAcc'),gJ=document.getElementById('gridJug');
+const msg=(t)=>{gA.innerHTML=gJ.innerHTML=`<p class="estado">${esc(t)}</p>`};
+async function cargar(){
+ if(!window.API_URL){msg('La tienda aún no está conectada a su base de datos.');return}
+ const lento=setTimeout(()=>msg('Despertando el servidor… la primera visita puede tardar hasta un minuto.'),4000);
+ try{const r=await fetch(window.API_URL+'/api/productos');if(!r.ok)throw 0;const ps=await r.json();clearTimeout(lento);
+  const a=ps.filter(p=>p.categoria==='accesorios'),j=ps.filter(p=>p.categoria==='juguetes');
+  gA.innerHTML=a.length?a.map(card).join(''):'<p class="estado">Pronto habrá accesorios aquí.</p>';
+  gJ.innerHTML=j.length?j.map(card).join(''):'<p class="estado">Pronto habrá juguetes aquí.</p>';
+ }catch(e){clearTimeout(lento);msg('No pudimos cargar los productos. Recarga la página en un momento.')}
+}
 let n=0;const cnt=()=>document.querySelectorAll('.cnt').forEach(e=>e.textContent=n);
-document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{n++;cnt()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b&&!b.disabled){n++;cnt()}});
 const p=document.getElementById('cartPanel');
 document.getElementById('bCart').onclick=()=>p.hidden=false;
 document.getElementById('bClose').onclick=()=>p.hidden=true;
@@ -139,7 +152,7 @@ document.getElementById('bClear').onclick=()=>{n=0;cnt()};
 const fb=[...document.querySelectorAll('[data-f]')];
 function setF(f){fb.forEach(b=>{const on=b.dataset.f===f;b.setAttribute('aria-pressed',on);b.style.background=on?b.dataset.c:'#f1e9dc';b.style.color=on?'#fff':'#1d1b2e'});
 document.getElementById('wrapAcc').hidden=f==='jug';document.getElementById('wrapJug').hidden=f==='acc'}
-fb.forEach(b=>b.onclick=()=>setF(b.dataset.f));setF('all');
+fb.forEach(b=>b.onclick=()=>setF(b.dataset.f));setF('all');cargar();
 }
 </script>
 </body>

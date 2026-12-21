@@ -1,0 +1,16 @@
+{
+  "name": "tienda-api",
+  "version": "1.0.0",
+  "description": "API de la tienda: catálogo de productos y panel de admin",
+  "main": "src/index.js",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.0"
+  }
+}
